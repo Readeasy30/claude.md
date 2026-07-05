@@ -62,3 +62,39 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+---
+
+## Ollama Setup
+
+[Ollama](https://ollama.com) lets you run LLMs locally, useful for testing these guidelines against a local model instead of a hosted API.
+
+**Install:**
+```bash
+# macOS
+brew install ollama
+
+# Linux
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Windows: download the installer from https://ollama.com/download
+```
+
+**Start the server and pull a model:**
+```bash
+ollama serve            # starts the local API at http://localhost:11434
+ollama pull llama3.1    # or any other model from https://ollama.com/library
+```
+
+**Run a model interactively:**
+```bash
+ollama run llama3.1
+```
+
+**Verify the API is up:**
+```bash
+curl http://localhost:11434/api/generate -d '{
+  "model": "llama3.1",
+  "prompt": "Say hello."
+}'
+```
